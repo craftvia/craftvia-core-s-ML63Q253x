@@ -9,8 +9,8 @@
   "verificationStatus": "unverified",
   "hardwareStatus": "planned",
   "summary": {
-    "en": "A Core-S v1 board based on the ROHM ML63Q2537, with SWD, CAN controller signals for an external transceiver, and auxiliary GPIO.",
-    "ja": "ROHM ML63Q2537を搭載したCore-S v1基板です。SWD、外付けトランシーバー用のCANコントローラー信号、補助GPIOを備えます。"
+    "en": "A Core-S v1 board with the ROHM ML63Q2537 Solist-AI™ MCU. Its AxlCORE-ODL accelerator supports on-device learning and inference. The board exposes SWD, CAN controller signals for an external transceiver, and auxiliary GPIO.",
+    "ja": "ロームのSolist-AI™マイコン「ML63Q2537」を搭載したCore-S v1基板です。マイコン内蔵のAxlCORE-ODLはオンデバイスでの学習と推論に対応します。SWD、外付けトランシーバー用のCANコントローラー信号、補助GPIOを備えます。"
   },
   "repository": "https://github.com/craftvia/craftvia-core-s-ML63Q253x",
   "sourceRef": "main",

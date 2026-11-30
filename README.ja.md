@@ -10,6 +10,8 @@
 
 CraftVia Core-S ML63Q253xは、25.4 mm角のCore-S v1マイコン基板です。Rev0の標準構成では、ROHM ML63Q2537-NNNTB（TQFP48）、安定化された3.3 V入力、40 MHzのHXT水晶、32.768 kHzのXT水晶を使用します。
 
+ML63Q2537は、ロームのSolist-AI™マイコンです。内蔵のAIアクセラレータ「AxlCORE-ODL」は、オンデバイスでの学習と推論に対応します。[ローム製品情報](https://www.rohm.co.jp/products/micon/solist-ai/ml63q2500-group/ml63q2537-nnntb_tray_-product)
+
 Rev0は2026年11月30日（JST）に試作製造用として凍結しました。実機検証は未実施です。標準構成は `external_hxt_xt` で、ML63Q2534および内蔵クロック構成は候補です。
 
 ## 仕様
@@ -30,3 +32,5 @@ BOMと部品座標は上面SMTの19点が対象です。J1～J7は手実装、C1
 ## ライセンス
 
 ハードウェア設計ファイルには[CERN-OHL-P-2.0](LICENSE)が適用されます。ドキュメントのライセンスは[CraftViaライセンスガイド](LICENSES/README.ja.md)、CraftViaの名称・標章の使用は[商標ポリシー](LICENSES/TRADEMARK_POLICY.ja.md)を参照してください。
+
+Solist-AI™は、ローム株式会社の商標または登録商標です。
