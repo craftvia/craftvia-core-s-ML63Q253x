@@ -1,0 +1,94 @@
+{
+  "name": "CraftVia-Core-S-ML63Q253x-v1-Rev0",
+  "owner_uuid": "8ef26342bea74145a54774e90b98a9e8",
+  "creator_uuid": "8ef26342bea74145a54774e90b98a9e8",
+  "created_at": "2026-11-30 16:03:47",
+  "updated_at": "2026-11-30 16:03:47",
+  "modifier_uuid": "8ef26342bea74145a54774e90b98a9e8",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "6cc5ce4dcd132848",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "6cc5ce4dcd132848",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true
+        }
+      }
+    }
+  },
+  "profile": {
+    "boards": {
+      "00a7b6baa4691211": {
+        "uuid": "00a7b6baa4691211",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "dec4bb9eaabf87c9": {
+        "uuid": "dec4bb9eaabf87c9",
+        "name": "Schematic1",
+        "board": "00a7b6baa4691211",
+        "source": "",
+        "version": "1796045549995",
+        "updateTime": 1796045549995
+      }
+    },
+    "sheets": {
+      "24be1d6e309fc280": {
+        "uuid": "24be1d6e309fc280",
+        "title": "P1",
+        "schematic_uuid": "dec4bb9eaabf87c9",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796045549995",
+        "updateTime": 1796045549995
+      }
+    },
+    "pcbs": {
+      "4a245d033be2d357": {
+        "uuid": "4a245d033be2d357",
+        "title": "PCB1",
+        "board": "00a7b6baa4691211",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796050011000",
+        "updateTime": 1796050011000
+      }
+    },
+    "panels": {
+      "bd001ad1b4b462bc": {
+        "uuid": "bd001ad1b4b462bc",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "8ef26342bea74145a54774e90b98a9e8"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  }
+}

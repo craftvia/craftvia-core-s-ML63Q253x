@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+# Preserve the exact bytes covered by the manufacturing checksums.
+/source/** -text
+/fabrication/** -text
+/assembly/** -text
+/docs/Schematic.pdf -text
+*.pdf -diff
+*.zip -diff
+*.epro2 -diff
