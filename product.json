@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "core-s-ml63q253x",
+  "name": "Core-S ML63Q253x",
+  "role": "core",
+  "productVersion": "v1",
+  "pcbRevision": "Rev0",
+  "designStatus": "frozen",
+  "verificationStatus": "unverified",
+  "hardwareStatus": "planned",
+  "summary": {
+    "en": "A Core-S v1 board based on the ROHM ML63Q2537, with SWD, CAN controller signals for an external transceiver, and auxiliary GPIO.",
+    "ja": "ROHM ML63Q2537を搭載したCore-S v1基板です。SWD、外付けトランシーバー用のCANコントローラー信号、補助GPIOを備えます。"
+  },
+  "repository": "https://github.com/craftvia/craftvia-core-s-ML63Q253x",
+  "sourceRef": "main",
+  "image": "docs/images/3D_PCB1_2026-12-01.webp",
+  "documents": {
+    "specification": {
+      "en": "core-s-ml63q253x-v1-rev0.yaml",
+      "ja": "core-s-ml63q253x-v1-rev0.yaml"
+    }
+  }
+}

@@ -1,0 +1,236 @@
+# Canonical external specification for Core-S ML63Q253x v1 Rev0.
+# Source: the Core definition included in the 2026-11-30 Rev0 prototype freeze.
+schema_version: 1
+kind: core_definition
+status: frozen
+
+core:
+  id: core-s-ml63q253x
+  version: v1
+  pcb_revision: Rev0
+  part_number: ML63Q2537-NNNTB
+  package: TQFP48
+  configuration: external_hxt_xt
+
+hardware_status:
+  design: frozen
+  verification: unverified
+
+interface_ref: "https://raw.githubusercontent.com/craftvia/craftvia-docs/c3eb5de34f23bde8239330162cf61108a8a2372b/standards/core-s-interface-v1.md"
+profile_catalog_ref: "https://raw.githubusercontent.com/craftvia/craftvia-docs/c3eb5de34f23bde8239330162cf61108a8a2372b/standards/core-s-development-profiles-v1.yaml"
+
+requirements:
+  platform_interface: core-s-v1
+  board_outline_mm: {width: 25.4, height: 25.4}
+  nominal_supply_v: 3.3
+  supply_range_v: {min: 3.135, max: 3.465}
+  nominal_logic_v: 3.3
+  recovery_path: north_swd
+
+contacts:
+  K-NW: {state: assigned, role: gnd, device_pin: VSS, package_pin: 9}
+  K-NE: {state: assigned, role: gnd, device_pin: VSS, package_pin: 9}
+  K-SW: {state: assigned, role: power_input, device_pin: VDD}
+
+  N1:
+    state: assigned
+    role: reset
+    direction: input
+    device_pin: RESET_N
+    package_pin: 3
+    active_level: low
+    details: The Core provides an external pull-up on RESET_N.
+  N2: {state: assigned, role: swdio, direction: bidirectional, device_pin: SWD, package_pin: 1}
+  N3: {state: assigned, role: swclk, direction: input, device_pin: SWC, package_pin: 2}
+  N4:
+    state: assigned
+    role: bank_remap_request
+    direction: input
+    device_pin: BRMPN
+    package_pin: 38
+    active_level: low
+    details: Bank 0 remap is requested by holding BRMPN low through reset release. Leave this contact undriven during normal use. SWD is the flash programming and recovery path.
+  N5: {state: assigned, role: gpio, device_pin: P55, package_pin: 35, function_candidates: [AIN9, TXDF3]}
+  N6: {state: assigned, role: gpio, device_pin: P56, package_pin: 36, function_candidates: [AIN10, RXDF3]}
+  N7:
+    state: assigned
+    role: can_rx
+    direction: input
+    device_pin: P20
+    package_pin: 47
+    function_candidates: [CAN_RX0, RXDF0]
+    details: Logic-level CAN controller input. Connect through a compatible external CAN transceiver. Keep any host USB path to N7/N8 isolated.
+  N8:
+    state: assigned
+    role: can_tx
+    direction: output
+    device_pin: P21
+    package_pin: 48
+    function_candidates: [CAN_TX0, TXDF0]
+    details: Logic-level CAN controller output. Connect through a compatible external CAN transceiver. Keep any host USB path to N7/N8 isolated.
+
+  E1: {state: assigned, role: gpio, device_pin: P51, package_pin: 33, function_candidates: [AIN7, TXDF1]}
+  E2: {state: assigned, role: gpio, device_pin: P50, package_pin: 32, function_candidates: [AIN6]}
+  E3: {state: assigned, role: gpio, device_pin: P37, package_pin: 31, function_candidates: [AIN5]}
+  E4: {state: assigned, role: gpio, device_pin: P36, package_pin: 30, function_candidates: [AIN4]}
+  E5: {state: assigned, role: gpio, device_pin: P35, package_pin: 29, function_candidates: [AIN3, SSNF0-1, TXDF2]}
+  E6: {state: assigned, role: gpio, device_pin: P34, package_pin: 28, function_candidates: [AIN2, SINF0-1, RXDF2]}
+  E7: {state: assigned, role: gpio, device_pin: P33, package_pin: 27, function_candidates: [AIN1, SOUTF0-1, TXDF0]}
+  E8: {state: assigned, role: gpio, device_pin: P32, package_pin: 26, function_candidates: [AIN0, SCKF0-1, RXDF0]}
+
+  S1: {state: assigned, role: gpio, device_pin: P40, package_pin: 13, function_candidates: [PWM00, SCKF0-2, RXDF3]}
+  S2: {state: assigned, role: gpio, device_pin: P41, package_pin: 14, function_candidates: [PWM01, SOUTF0-2, TXDF3]}
+  S3: {state: assigned, role: gpio, device_pin: P42, package_pin: 15, function_candidates: [PWM10, SINF0-2]}
+  S4: {state: assigned, role: gpio, device_pin: P43, package_pin: 16, function_candidates: [PWM11, SSNF0-2]}
+  S5: {state: assigned, role: gpio, device_pin: P44, package_pin: 17, function_candidates: [PWM20, RXDF2]}
+  S6: {state: assigned, role: gpio, device_pin: P45, package_pin: 18, function_candidates: [PWM21, TXDF2]}
+  S7: {state: assigned, role: gpio, device_pin: P82, package_pin: 23, function_candidates: [TMOUT4, CMP2P, RXDF3]}
+  S8: {state: assigned, role: gpio, device_pin: P83, package_pin: 24, function_candidates: [TMOUT5, CMP2M, TXDF3]}
+
+  W1: {state: assigned, role: gpio, device_pin: P47, package_pin: 20, function_candidates: [TXDF1, CMP0M]}
+  W2: {state: assigned, role: gpio, device_pin: P46, package_pin: 19, function_candidates: [RXDF1, CMP0P]}
+  W3: {state: assigned, role: gpio, device_pin: P81, package_pin: 22, function_candidates: [SCLF0-1, HCKO, CMP1M]}
+  W4: {state: assigned, role: gpio, device_pin: P80, package_pin: 21, function_candidates: [SDAF0-1, LCKO, CMP1P]}
+  W5: {state: assigned, role: gpio, device_pin: P60, package_pin: 44, function_candidates: [SCKF1-1, RXDF0]}
+  W6: {state: assigned, role: gpio, device_pin: P62, package_pin: 42, function_candidates: [SINF1-1, RXDF2]}
+  W7: {state: assigned, role: gpio, device_pin: P61, package_pin: 43, function_candidates: [SOUTF1-1, TXDF0]}
+  W8: {state: assigned, role: gpio, device_pin: P63, package_pin: 41, function_candidates: [SSNF1-1, TXDF2]}
+
+  aux.gpio.1: {state: assigned, role: gpio, device_pin: P52, package_pin: 34, function_candidates: [AIN8, RXDF1]}
+  aux.gpio.2: {state: assigned, role: gpio, device_pin: P57, package_pin: 37, function_candidates: [AIN11, LTBC0, LTBC1]}
+  aux.gpio.3: {state: assigned, role: gpio, device_pin: P64, package_pin: 40, function_candidates: [TMOUT2, RXDF1, HCKO]}
+  aux.gpio.4: {state: assigned, role: gpio, device_pin: P65, package_pin: 39, function_candidates: [TMOUT3, TXDF1, LCKO]}
+  aux.gpio.5: {state: assigned, role: gpio, device_pin: P73, package_pin: 46, function_candidates: [TMOUT0, SCLF0-2]}
+  aux.gpio.6: {state: assigned, role: gpio, device_pin: P74, package_pin: 45, function_candidates: [TMOUT1, SDAF0-2]}
+
+auxiliary_ports:
+  gpio:
+    name: Auxiliary GPIO Port
+    designator: J8
+    access: through_hole_header
+    pitch_mm: 2.54
+    header_population: {requirement: optional, default_population: dnp}
+
+unexposed_pins:
+  "4": {device_pin: VREF, state: internal, purpose: adc_reference}
+  "5": {device_pin: VREFN, state: internal, purpose: adc_reference_ground}
+  "6": {device_pin: HXT0, state: internal, circuit_ref: hxt_crystal}
+  "7": {device_pin: HXT1, state: internal, circuit_ref: hxt_crystal}
+  "8": {device_pin: VDDL, state: internal, purpose: internal_logic_supply}
+  "11": {device_pin: XT1, state: internal, circuit_ref: xt_crystal}
+  "12": {device_pin: XT0, state: internal, circuit_ref: xt_crystal}
+
+# Program flash of the standard ML63Q2537 target.
+boot_storage:
+  location: on_chip
+  capacity_bytes: 262144
+
+circuits:
+  hxt_crystal:
+    kind: crystal
+    part_number: CX2016SA40000D0GSSCC
+    frequency_hz: 40000000
+    load_capacitance_pf: 8
+    components:
+      X1: {role: crystal}
+      C6: {role: load_capacitor, capacitance_pf: 8}
+      C7: {role: load_capacitor, capacitance_pf: 8}
+      R7: {role: series_resistor, resistance_ohm: 0}
+    mcu_connections:
+      oscillator_in: {device_pin: HXT0, package_pin: 6}
+      oscillator_out: {device_pin: HXT1, package_pin: 7}
+    assembly:
+      default: {requirement: optional, default_population: fit}
+      external_hxt_xt: {requirement: required, default_population: fit}
+      # Apply the population setting to all four components together.
+      internal_high_speed_clock: {requirement: prohibited, default_population: dnp}
+  xt_crystal:
+    kind: crystal
+    part_number: Q13FC13500004
+    frequency_hz: 32768
+    load_capacitance_pf: 12.5
+    components:
+      X2: {role: crystal}
+      C8: {role: load_capacitor, capacitance_pf: 22}
+      C9: {role: load_capacitor, capacitance_pf: 22}
+    mcu_connections:
+      oscillator_in: {device_pin: XT0, package_pin: 12}
+      oscillator_out: {device_pin: XT1, package_pin: 11}
+    assembly:
+      default: {requirement: optional, default_population: fit}
+      external_hxt_xt: {requirement: required, default_population: fit}
+      # Apply the population setting to all three components together.
+      internal_low_speed_clock: {requirement: prohibited, default_population: dnp}
+
+configuration_options:
+  high_speed_clock:
+    external_hxt: {circuit_refs: [hxt_crystal]}
+    internal_high_speed_clock: {status: candidate, source: internal_rc}
+  low_speed_clock:
+    external_xt: {circuit_refs: [xt_crystal]}
+    internal_low_speed_clock: {status: candidate, source: internal_rc}
+  mcu:
+    ml63q2537: {part_number: ML63Q2537-NNNTB}
+    ml63q2534: {part_number: ML63Q2534-NNNTB, status: candidate, pending: [ordering_code, boot_storage_definition, hardware_validation]}
+
+pin_usage_examples:
+  adc_on_e1_e8:
+    title: Use ADC inputs on E1 through E8
+    verification: unverified
+    contact_functions: {E1: AIN7, E2: AIN6, E3: AIN5, E4: AIN4, E5: AIN3, E6: AIN2, E7: AIN1, E8: AIN0}
+    requirements:
+      - Configure the selected pins as analog inputs in firmware.
+  motor_pwm_on_s1_s6:
+    title: Use three-phase motor PWM on S1 through S6
+    verification: unverified
+    contact_functions: {S1: PWM00, S2: PWM01, S3: PWM10, S4: PWM11, S5: PWM20, S6: PWM21}
+    requirements:
+      - Select the motor PWM functions in firmware.
+  uart1_on_w1_w2:
+    title: Use UARTF1 on W1 and W2
+    verification: unverified
+    contact_functions: {W1: TXDF1, W2: RXDF1}
+    requirements:
+      - Select the UARTF1 functions in firmware.
+  i2c0_on_w3_w4:
+    title: Use I2C0 on W3 and W4
+    verification: unverified
+    contact_functions: {W3: SCLF0-1, W4: SDAF0-1}
+    requirements:
+      - Select the I2C0 functions in firmware and provide bus pull-ups.
+  spi_on_w5_w8:
+    title: Use SSIO1 for SPI on W5 through W8
+    verification: unverified
+    contact_functions: {W5: SCKF1-1, W6: SINF1-1, W7: SOUTF1-1, W8: SSNF1-1}
+    requirements:
+      - Select the SSIO1 functions in firmware and configure clock and select behavior for the chosen SPI mode.
+
+development:
+  ports:
+    north:
+      profiles: {}
+      # Implementation-specific SWD on N1-N3.
+      operations:
+        program:
+          verification: unverified
+          toolchains:
+            - {status: candidate, probe: LxEASE, tool: LEXIDE-Omega, connection: north, verification: unverified}
+        breakpoint_debug: {verification: unverified}
+        recovery: {verification: unverified}
+    service:
+      implemented_access: {kind: test_pads, signals: [vtref, gnd, swdio, swclk, reset]}
+      candidate: {profile: CVSERVICE-SWD-6, pin_6: nc, status: candidate}
+  candidate_profiles:
+    CVDBG-SWD:
+      port: north
+      pending: [resolve_n4_bank_remap_role_against_common_profile]
+  contention_groups:
+    parallel_swd_probes: {ports: [north, service], rule: only_one_active_probe}
+
+firmware:
+  build_environments:
+    reference:
+      status: candidate
+      sdk: ML63Q2500 Software Pack
+      ide: LEXIDE-Omega
+      pending: [tool_and_pack_versions, published_build_configuration]
