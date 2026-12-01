@@ -10,7 +10,7 @@ CraftVia Core-S ML63Q253x is a 25.4 mm square Core-S v1 microcontroller board. T
 
 The ML63Q2537 is a ROHM Solist-AI™ microcontroller. Its built-in AxlCORE-ODL AI accelerator supports on-device learning and inference. [ROHM product information](https://www.rohm.com/products/micon/solist-ai/ml63q2500-group/ml63q2537-nnntb_tray_-product)
 
-Rev0 was frozen for prototype fabrication on 2026-11-30 JST. Hardware verification is pending. The standard configuration is `external_hxt_xt`; the ML63Q2534 and internal-clock options are candidates.
+Rev0 was frozen for prototype fabrication on 2026-11-30 JST. Prototype PCBs have been ordered. Hardware verification is pending. The standard configuration is `external_hxt_xt`. The ML63Q2534 and internal-clock options are candidates.
 
 ## Specification
 
